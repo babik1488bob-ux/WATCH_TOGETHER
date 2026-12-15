@@ -11,6 +11,8 @@ const { Pool } = require("pg");
 const { Server } = require("socket.io");
 
 const app = express();
+app.set("trust proxy", 1);
+
 const server = http.createServer(app);
 const io = new Server(server);
 const port = process.env.PORT || 3000;
