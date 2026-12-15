@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100b18">
+  <title>WATCH TOGETHER — наше маленькое кино</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">♡</span> WATCH<span>TOGETHER</span></a>
+    <div id="topUser" class="top-user hidden"><span class="online-dot"></span><b id="topName"></b><button id="logoutBtn" class="text-btn">Выйти</button></div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR PRIVATE CINEMA</div>
+        <h1>Даже на расстоянии<br><em>мы рядом.</em></h1>
+        <p class="lead">Ваш маленький уголок в интернете. Смотрите любимое вместе, переписывайтесь и сохраняйте моменты.</p>
+        <div class="hero-pills"><span>♡ Только для вас двоих</span><span>✦ Синхронный просмотр</span><span>☾ Свой уютный чат</span></div>
+      </div>
+      <div class="auth-card glass">
+        <div class="auth-heading"><div class="mini-heart">♥</div><h2 id="authTitle">С возвращением</h2><p id="authSubtitle">Войдите в ваше пространство</p></div>
+        <form id="loginForm" class="auth-form">
+          <label>Email или ник<input name="login" autocomplete="username" required placeholder="Например, alex"></label>
+          <label>Пароль<input name="password" type="password" autocomplete="current-password" required placeholder="Ваш пароль"></label>
+          <button class="primary-btn" type="submit">Войти в нашу комнату <span>→</span></button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <label>Ваш ник<input name="username" required minlength="3" maxlength="24" placeholder="Как вас называть?"></label>
+          <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+          <label>Пароль<input name="password" type="password" required minlength="8" placeholder="Минимум 8 символов"></label>
+          <button class="primary-btn" type="submit">Создать аккаунт <span>♡</span></button>
+        </form>
+        <p class="auth-switch"><span id="switchText">Впервые здесь?</span> <button id="switchAuth" class="link-btn">Создать аккаунт</button></p>
+        <p id="authError" class="error-text"></p>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow">A LITTLE PLACE FOR TWO</div><h1>Привет, <em id="welcomeName">любимые</em> ✨</h1><p class="muted">Что будем смотреть сегодня?</p></div><div class="date-chip">♡ <span>наше время</span></div></div>
+      <div class="dashboard-grid">
+        <article class="feature-card glass">
+          <div class="feature-symbol">▶</div><div class="eyebrow">MOVIE NIGHT</div><h2>Время для<br><em>нашего кино.</em></h2><p>Создайте приватную комнату и отправьте приглашение второй половинке.</p>
+          <form id="createRoomForm" class="inline-form"><input name="title" maxlength="80" placeholder="Название комнаты" value="Наш вечер ❤️"><button class="primary-btn" type="submit">Создать комнату →</button></form>
+        </article>
+        <article class="join-card glass"><div class="feature-symbol small">⌁</div><h3>Есть приглашение?</h3><p class="muted">Введите код комнаты, который вам отправили.</p><form id="joinRoomForm" class="inline-form"><input name="code" maxlength="12" placeholder="КОД КОМНАТЫ" required><button class="secondary-btn">Войти</button></form></article>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">YOUR PRIVATE SPACES</div><h2>Наши комнаты</h2></div></div>
+      <div id="roomsList" class="rooms-grid"><div class="empty-state">Пока комнат нет. Создайте вашу первую ❤️</div></div>
+      <div class="section-head"><div><div class="eyebrow">SOMEDAY, TOGETHER</div><h2>Список желаний</h2></div></div>
+      <div class="glass list-panel">
+        <form id="watchlistForm" class="watch-add"><input name="title" placeholder="Название фильма или сериала" required><input name="url" placeholder="Ссылка на видео" required><input name="note" placeholder="Заметка (необязательно)"><button class="primary-btn">＋ Добавить</button></form>
+        <div id="watchlistItems" class="watch-items"><p class="muted">Сохраняйте то, что хотите посмотреть вместе.</p></div>
+      </div>
+    </section>
+
+    <section id="roomView" class="hidden">
+      <div class="room-top"><button id="backBtn" class="back-btn">← Все комнаты</button><div><div class="eyebrow">PRIVATE CINEMA</div><h1 id="roomTitle">Наша комната ❤️</h1></div><button id="copyInvite" class="secondary-btn">♡ Пригласить</button></div>
+      <div class="room-layout">
+        <div class="room-main">
+          <div class="player-shell glass">
+            <div id="playerStage" class="player-stage"><div class="player-placeholder"><div class="big-play">▶</div><h3>Ваш вечер начинается здесь</h3><p>Добавьте ссылку на видео ниже</p></div></div>
+            <div class="player-controls"><div><span class="live-dot"></span> СОВМЕСТНЫЙ ПРОСМОТР</div><span id="playerStatus">Ожидаем видео</span><div class="quick-hearts"><button type="button" data-heart="❤️">♥</button><button type="button" data-heart="😘">😘</button><button type="button" data-heart="✨">✨</button></div></div>
+          </div>
+          <form id="mediaForm" class="media-form glass"><div class="media-label">＋ ДОБАВИТЬ ВИДЕО</div><input name="title" placeholder="Название фильма / серии"><input name="url" placeholder="Ссылка YouTube, RuTube, VK Видео или MP4" required><button class="primary-btn">Открыть видео →</button><p>Поддержка зависит от настроек встраивания самого ролика и платформы.</p></form>
+          <div class="glass notes-panel"><div class="panel-heading"><div><div class="eyebrow">LITTLE MEMORIES</div><h3>Заметки для нас</h3></div><span>♡</span></div><form id="noteForm" class="note-form"><input name="body" placeholder="Оставить милую заметку..." maxlength="1000" required><button class="secondary-btn">Добавить</button></form><div id="notesList" class="notes-list"></div></div>
+        </div>
+        <aside class="room-side">
+          <div class="glass chat-panel"><div class="panel-heading"><div><div class="eyebrow">TALK TO ME</div><h3>Наш чат</h3></div><span class="chat-heart">♥</span></div><div id="members" class="members"></div><div id="typingStatus" class="typing-status"></div><div id="chatMessages" class="chat-messages"></div><form id="chatForm" class="chat-form"><input name="body" maxlength="1000" placeholder="Написать что-нибудь..." required><button aria-label="Отправить">➤</button></form></div>
+          <div class="glass invite-panel"><div class="eyebrow">JUST YOU & ME</div><h3>Пригласи свою половинку</h3><p class="muted">Отправь код — и вы окажетесь в одной комнате.</p><div class="invite-code" id="roomCode">--------</div><button id="copyCode" class="secondary-btn full">Скопировать код</button></div>
+        </aside>
+      </div>
+    </section>
+    <div id="toast" class="toast"></div>
+  </main>
+  <footer>Сделано с любовью <span>♥</span> WATCH TOGETHER</footer>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
