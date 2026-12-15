@@ -35,6 +35,47 @@ if(host==="rutube.ru"){let m=u.pathname.match(/(?:video|play)\/([a-zA-Z0-9]+)/);
 if(host==="vk.com"||host==="vkvideo.ru"){let oid=u.searchParams.get("oid"),id=u.searchParams.get("id");if(oid&&id)return{type:"iframe",src:`https://vk.com/video_ext.php?oid=${encodeURIComponent(oid)}&id=${encodeURIComponent(id)}&autoplay=0`,platform:"vk"};return null}
 if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(u.pathname+u.search))return{type:"video",src:raw};
 return null}
+$("#mediaForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!currentUser){
+    show("authView");
+    toast("Сначала войдите в аккаунт");
+    return;
+  }
+  if(!currentRoom){
+    toast("Сначала откройте комнату");
+    return;
+  }
+  const form=new FormData(e.target);
+  const url=String(form.get("url")||"").trim();
+  const title=String(form.get("title")||"").trim()||"Совместный просмотр";
+  const parsed=embedFor(url);
+  if(!parsed){
+    toast("Не удалось распознать ссылку. Проверьте адрес видео.");
+    return;
+  }
+  const button=e.target.querySelector('button[type="submit"],button:not([type])');
+  if(button){button.disabled=true;button.textContent="Загрузка…"}
+  try{
+    await api(`/api/rooms/${currentRoom.id}/media`,{
+      method:"POST",
+      body:JSON.stringify({url,title})
+    });
+    await renderMedia(url,title);
+    e.target.reset();
+    toast("Видео добавлено в комнату ❤️");
+  }catch(err){
+    if(/авториз|войдите|сесс|401/i.test(err.message)){
+      show("authView");
+      toast("Сессия закончилась. Войдите снова.");
+    }else{
+      toast(err.message);
+    }
+  }finally{
+    if(button){button.disabled=false;button.textContent="Открыть видео →"}
+  }
+};
+
 function loadYouTubeApi(){if(window.YT&&window.YT.Player)return Promise.resolve();if(window.__ytPromise)return window.__ytPromise;window.__ytPromise=new Promise(resolve=>{const previous=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(previous)previous();resolve()};const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";document.head.append(script)});return window.__ytPromise}
 async function renderMedia(url,title){const stage=$("#playerStage");stage.innerHTML="";ytPlayer=null;if(!url){stage.innerHTML='<div class="player-placeholder"><div class="big-play">▶</div><h3>Ваш вечер начинается здесь</h3><p>Добавьте ссылку на видео ниже</p></div>';$ ("#playerStatus").textContent="Ожидаем видео";return}const e=embedFor(url);if(!e){stage.innerHTML=`<div class="player-placeholder"><h3>Не удалось встроить этот ролик</h3><p>Проверьте ссылку или разрешение на встраивание.</p><a target="_blank" rel="noopener" href="${escapeHtml(url)}" style="color:#ff9ac7">Открыть видео отдельно ↗</a></div>`;$("#playerStatus").textContent=title||"Видео";return}
 if(e.type==="youtube"){const holder=document.createElement("div");holder.id="ytPlayer";stage.append(holder);$("#playerStatus").textContent=(title||"YouTube")+" · синхронизация";try{await loadYouTubeApi();if(!document.getElementById("ytPlayer"))return;ytPlayer=new YT.Player("ytPlayer",{width:"100%",height:"100%",videoId:e.id,playerVars:{playsinline:1,origin:location.origin,rel:0},events:{onReady:()=>{},onStateChange:event=>{if(suppressPlaybackEvents)return;if(event.data===1||event.data===2){socket?.emit("playback:update",{roomId:currentRoom.id,isPlaying:event.data===1,currentTime:ytPlayer.getCurrentTime(),action:event.data===1?"play":"pause"})}}}})}catch{toast("YouTube API не загрузился")};return}
